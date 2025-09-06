@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>charity: water — Give Clean Water</title>
+
+  <!-- Google Font (optional; safe to remove) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Adjust these to match your brand */
+      --brand-yellow: #f4c20d;   /* hero background */
+      --brand-ink: #121212;      /* primary text */
+      --brand-sand: #fbf3dd;     /* page background */
+      --btn-bg: #121212;         /* CTA button */
+      --btn-text: #ffffff;       /* CTA text */
+      --link: #121212;           /* header link */
+      --maxw: 1200px;            /* page width */
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,.12);
+    }
+
+    /* Basic reset */
+    *,*::before,*::after{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--brand-ink);
+      background: var(--brand-sand);
+      line-height: 1.4;
+    }
+
+    a{ color: var(--link); text-decoration: none; }
+    a:focus{ outline: 2px dashed currentColor; outline-offset: 3px; }
+
+    /* Header */
+    .site-header{
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: var(--maxw); margin: 0 auto; padding: 16px 20px;
+    }
+    .logo{
+      display: inline-flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .4px;
+    }
+    .logo-mark{
+      width: 28px; height: 28px; border-radius: 6px; background: var(--brand-yellow); display: inline-grid; place-items: center;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,.15);
+    }
+    .logo-mark svg{ width: 18px; height: 18px; }
+
+    .header-link{ font-weight: 600; }
+
+    /* Hero */
+    .hero{
+      position: relative; background: var(--brand-yellow); overflow: hidden; isolation: isolate;
+    }
+    /* angled cut on bottom-right */
+    .hero::after{
+      content: ""; position: absolute; right: 0; bottom: -20vw; width: 70vw; height: 70vw; background: var(--brand-sand);
+      transform: rotate(35deg); transform-origin: bottom right; z-index: 0; opacity: .9;
+    }
+
+    .hero-inner{
+      max-width: var(--maxw); margin: 0 auto; padding: 56px 20px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .hero h1{
+      font-size: clamp(32px, 4.2vw, 56px);
+      line-height: 1.05; margin: 0 0 18px; font-weight: 800;
+    }
+    .hero p{
+      font-size: clamp(16px, 1.4vw, 20px); opacity: .95; max-width: 52ch;
+      margin: 0 0 28px;
+    }
+
+    .cta-btn{
+      display: inline-block; background: var(--btn-bg); color: var(--btn-text); border-radius: 999px; padding: 14px 22px; font-weight: 700; box-shadow: var(--shadow);
+      border: 2px solid transparent; transition: transform .05s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .cta-btn:hover{ transform: translateY(-1px); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+    .cta-btn:active{ transform: translateY(0); }
+
+    .media-card{
+      position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/5; min-height: 360px; background: #ddd;
+    }
+    .media-card img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Footer (simple placeholder) */
+    footer{
+      max-width: var(--maxw); margin: 30px auto; padding: 24px 20px; font-size: 14px; opacity: .8;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-inner{ grid-template-columns: 1fr; gap: 28px; padding: 40px 20px; }
+      .media-card{ order: -1; }
+      .hero::after{ width: 90vw; height: 90vw; bottom: -30vw; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="Top Navigation">
+    <a href="#" class="logo">
+      <span class="logo-mark" aria-hidden="true">
+        <!-- Simple jerrycan mark (placeholder) -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M7 3h6l2 2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" stroke="#111" stroke-width="2" fill="none"/>
+          <path d="M9 9l6 6M15 9l-6 6" stroke="#111" stroke-width="2"/>
+        </svg>
+      </span>
+      <span>charity: water</span>
+    </a>
+    <nav>
+      <a class="header-link" href="https://github.com/aclarke39/-aclarke39-.github.io.git"><!-- replace with your URL -->Learn More</a>
+    </nav>
+  </header>
+
+  <section class="hero" role="banner">
+    <div class="hero-inner">
+      <div>
+        <h1>Every Drop Counts, Every<br/>Dollar Goes Further</h1>
+        <p>With 100% of donations funding water projects, you’ll see exactly how your gift changes lives.</p>
+        <a class="cta-btn" href="https://github.com/aclarke39/-aclarke39-.github.io.git"><!-- replace with your URL -->Give Clean Water</a>
+      </div>
+
+      <figure class="media-card">
+        <!-- Placeholder image: replace the URL below with your own asset -->
+        <img src="https://images.unsplash.com/photo-1529676468690-dad0a33a5571?q=80&w=1400&auto=format&fit=crop" alt="Joyful child splashing clean water at a well" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- Optional internal target if you prefer in-page navigation -->
+  <section id="learn" style="max-width: var(--maxw); margin: 0 auto; padding: 48px 20px;">
+    <h2 style="margin:0 0 12px; font-size: clamp(22px, 3vw, 32px);">How Your Gift Helps</h2>
+    <p style="max-width: 65ch;">This section is here only so the header link has somewhere to scroll if you switch it back to <code>#learn</code>. You can remove it or replace with your content.</p>
+  </section>
+
+  <footer>
+    <small>© 2025 charity: water. 100% Model. Transparency you can trust.</small>
+  </footer>
+</body>
+</html>
