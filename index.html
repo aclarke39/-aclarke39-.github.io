@@ -1,112 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Charity Water Landing Page</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #f5f6fa;
-            color: #222;
-        }
-        .hero {
-            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-            color: #fff;
-            text-align: center;
-            padding: 80px 20px 60px 20px;
-        }
-        .hero h1 {
-            font-size: 2.8em;
-            margin-bottom: 0.3em;
-        }
-        .hero p {
-            font-size: 1.2em;
-            font-weight: 400;
-        }
-        .section {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 3px 16px rgba(0,0,0,0.06);
-        }
-        .impact-content {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 20px;
-        }
-        .impact-image {
-            width: 220px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-        }
-        .impact-content p {
-            flex: 1 1 250px;
-            font-size: 1.1em;
-        }
-        .call-to-action {
-            text-align: center;
-            margin: 40px 0 0 0;
-        }
-        .donate-button {
-            background: #1abc9c;
-            color: #fff;
-            padding: 16px 36px;
-            font-size: 1.3em;
-            border: none;
-            border-radius: 30px;
-            text-decoration: none;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.11);
-            display: inline-block;
-            margin-top: 18px;
-            transition: background 0.2s;
-        }
-        .donate-button:hover {
-            background: #16a085;
-        }
-        @media (max-width: 700px) {
-            .impact-content {
-                flex-direction: column;
-            }
-            .impact-image {
-                width: 100%;
-                max-width: 360px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>charity: water | Every Drop Counts</title>
+  <!-- Google Fonts fallback for Avenir/Proxima Nova -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow: #FFC907;
+      --black: #222;
+      --cream: #FCF6E9;
+      --font-main: 'Montserrat', 'Avenir', 'Proxima Nova', Arial, sans-serif;
+    }
+    body {
+      background: var(--cream);
+      margin: 0;
+      font-family: var(--font-main);
+      color: var(--black);
+      min-height: 100vh;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cream);
+      padding: 24px 48px 16px 48px;
+    }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-row img {
+      height: 32px;
+      width: auto;
+    }
+    .brand-name {
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #222;
+      font-family: var(--font-main);
+    }
+    .nav-link {
+      font-size: 1.15rem;
+      color: #222;
+      text-decoration: underline;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .nav-link:hover {
+      color: #FFC907;
+    }
+
+    .hero-section {
+      display: flex;
+      align-items: stretch;
+      background: var(--yellow);
+      min-height: 74vh;
+      padding: 0 0 0 0;
+    }
+    .hero-content {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 0 64px 96px;
+    }
+    .hero-content h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 24px 0;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      font-weight: 400;
+      margin: 0 0 48px 0;
+      line-height: 1.5;
+      max-width: 520px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #fffbe8;
+      color: #222;
+      font-weight: 700;
+      border: none;
+      border-radius: 7px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      font-size: 1.15rem;
+      padding: 15px 32px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+      border: 2px solid #fffbe8;
+    }
+    .cta-btn:hover {
+      background: #222;
+      color: var(--yellow);
+      border: 2px solid #222;
+    }
+    .hero-img-container {
+      flex: 1 1 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 320px;
+      background: var(--yellow);
+    }
+    .hero-img {
+      width: 450px;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 0;
+      box-shadow: 0 6px 48px rgba(0,0,0,0.10);
+      margin: 64px 64px 64px 0;
+      background: #fff;
+    }
+
+    @media (max-width: 1000px) {
+      .hero-section {
+        flex-direction: column;
+      }
+      .hero-img-container {
+        justify-content: center;
+        margin: 0;
+      }
+      .hero-img {
+        width: 90vw;
+        height: 320px;
+        margin: 32px 0 32px 0;
+      }
+      .hero-content {
+        padding: 48px 24px 0 24px;
+        align-items: flex-start;
+      }
+    }
+    @media (max-width: 700px) {
+      .nav {
+        flex-direction: column;
+        gap: 18px;
+        padding: 16px;
+      }
+      .hero-content {
+        padding: 32px 12px 0 12px;
+      }
+      .hero-img {
+        width: 98vw;
+        height: 200px;
+        margin: 18px 0 24px 0;
+      }
+    }
+  </style>
 </head>
 <body>
-    <section class="hero">
-        <h1>Clean Water for Everyone</h1>
-        <p>Join us in bringing safe, clean water to communities in need.</p>
-    </section>
+  <!-- Navigation Bar -->
+  <nav class="nav">
+    <div class="logo-row">
+      <img src="https://raw.githubusercontent.com/aclarke39/CR-02-charity-water-lp/main/assets/cw-logo.png" alt="charity: water logo">
+      <span class="brand-name">charity: water</span>
+    </div>
+    <a href="https://www.charitywater.org/about" class="nav-link" target="_blank" rel="noopener">Learn More</a>
+  </nav>
 
-    <section class="section story">
-        <h2>Our Story</h2>
-        <p>
-            Charity Water is a nonprofit organization on a mission to bring clean and safe drinking water to people in developing countries. We believe everyone deserves access to clean water, and with your help, we can end the water crisis.
-        </p>
-    </section>
-
-    <section class="section impact-story">
-        <h2>Real Impact: Meet Amina</h2>
-        <div class="impact-content">
-            <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="Amina smiling with clean water" class="impact-image">
-            <p>
-                Amina used to walk miles every day to collect water for her family. Thanks to supporters like you, her village now has a clean water well. Amina can attend school and her family is healthier and happier.
-            </p>
-        </div>
-    </section>
-
-    <section class="section call-to-action">
-        <h2>Make a Difference</h2>
-        <p>Your support can help save lives. Every donation brings us closer to a world with clean water for all.</p>
-        <a href="#" class="donate-button">Donate Now</a>
-    </section>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Every Drop Counts, Every Dollar Goes Further</h1>
+      <p>
+        With 100% of donations funding water projects, you’ll see exactly how your gift changes lives.
+      </p>
+      <a href="https://www.charitywater.org/donate" class="cta-btn">Give Clean Water</a>
+    </div>
+    <div class="hero-img-container">
+      <img class="hero-img" src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=600&q=80" alt="Child enjoying clean water">
+    </div>
+  </section>
 </body>
 </html>
